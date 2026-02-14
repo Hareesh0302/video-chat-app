@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectLive Architecture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .architecture {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .layer {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .layer h2 {
+            color: #FFD700;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .component {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 10px;
+            border-left: 4px solid #FFD700;
+        }
+
+        .flow {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .flow h2 {
+            color: #FFD700;
+            margin-bottom: 1rem;
+        }
+
+        .step {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .step-number {
+            background: #FFD700;
+            color: #1e3c72;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .feature h3 {
+            color: #4CAF50;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-stack {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .tech {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .emoji {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .architecture {
+                grid-template-columns: 1fr;
+            }
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎥 ConnectLive Architecture</h1>
+
+        <div class="architecture">
+            <div class="layer">
+                <h2>👤 Client Layer</h2>
+                <div class="component">
+                    <strong>Browser</strong><br>
+                    WebRTC API
+                </div>
+                <div class="component">
+                    <strong>UI/UX</strong><br>
+                    HTML/CSS/JS
+                </div>
+                <div class="component">
+                    <strong>Socket.io Client</strong><br>
+                    Real-time Events
+                </div>
+                <div class="component">
+                    <strong>Media Capture</strong><br>
+                    Camera & Mic
+                </div>
+            </div>
+
+            <div class="layer">
+                <h2>🖥️ Server Layer</h2>
+                <div class="component">
+                    <strong>Express.js</strong><br>
+                    Web Server
+                </div>
+                <div class="component">
+                    <strong>Socket.io Server</strong><br>
+                    Signaling
+                </div>
+                <div class="component">
+                    <strong>Room Manager</strong><br>
+                    User Matching
+                </div>
+                <div class="component">
+                    <strong>Security</strong><br>
+                    Helmet & CORS
+                </div>
+            </div>
+
+            <div class="layer">
+                <h2>🌐 Infrastructure</h2>
+                <div class="component">
+                    <strong>STUN Server</strong><br>
+                    NAT Discovery
+                </div>
+                <div class="component">
+                    <strong>TURN Server</strong><br>
+                    Relay (Optional)
+                </div>
+                <div class="component">
+                    <strong>HTTPS/WSS</strong><br>
+                    Secure Transport
+                </div>
+                <div class="component">
+                    <strong>CDN</strong><br>
+                    Static Assets
+                </div>
+            </div>
+        </div>
+
+        <div class="flow">
+            <h2>📡 WebRTC Connection Flow</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>
+                    <strong>User A joins</strong><br>
+                    Connects to signaling server via Socket.io
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>
+                    <strong>Request match or join room</strong><br>
+                    Server pairs User A with User B
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>
+                    <strong>Exchange SDP offers</strong><br>
+                    User A creates offer → Server relays → User B receives
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>
+                    <strong>Exchange SDP answer</strong><br>
+                    User B creates answer → Server relays → User A receives
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <div>
+                    <strong>Exchange ICE candidates</strong><br>
+                    Both users share network candidates via server
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">6</div>
+                <div>
+                    <strong>P2P connection established</strong><br>
+                    Direct peer-to-peer connection formed
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">7</div>
+                <div>
+                    <strong>Media streaming</strong><br>
+                    Video/audio streams directly between users (not through server!)
+                </div>
+            </div>
+        </div>
+
+        <h2 style="color: #FFD700; margin-top: 3rem; margin-bottom: 1rem;">✨ Key Features</h2>
+        <div class="features">
+            <div class="feature">
+                <h3>🎲 Random Matching</h3>
+                <p>Intelligent pairing algorithm connects users instantly for spontaneous conversations</p>
+            </div>
+            <div class="feature">
+                <h3>🚪 Chat Rooms</h3>
+                <p>Topic-based rooms with real-time user counts and dynamic room management</p>
+            </div>
+            <div class="feature">
+                <h3>🔒 Private Rooms</h3>
+                <p>Shareable private room links for secure conversations with friends</p>
+            </div>
+            <div class="feature">
+                <h3>💬 Text Chat</h3>
+                <p>Real-time messaging alongside video for enhanced communication</p>
+            </div>
+            <div class="feature">
+                <h3>🎚️ Media Controls</h3>
+                <p>Toggle camera, microphone, end call, and skip to next person</p>
+            </div>
+            <div class="feature">
+                <h3>📊 Statistics</h3>
+                <p>Live server stats showing active connections and room usage</p>
+            </div>
+        </div>
+
+        <h2 style="color: #FFD700; margin-top: 3rem; margin-bottom: 1rem;">🛠️ Technology Stack</h2>
+        <div class="tech-stack">
+            <div class="tech">
+                <div class="emoji">🟢</div>
+                <strong>Node.js</strong><br>
+                Runtime
+            </div>
+            <div class="tech">
+                <div class="emoji">⚡</div>
+                <strong>Express</strong><br>
+                Web Framework
+            </div>
+            <div class="tech">
+                <div class="emoji">🔌</div>
+                <strong>Socket.io</strong><br>
+                Real-time
+            </div>
+            <div class="tech">
+                <div class="emoji">📹</div>
+                <strong>WebRTC</strong><br>
+                Video/Audio
+            </div>
+            <div class="tech">
+                <div class="emoji">🛡️</div>
+                <strong>Helmet</strong><br>
+                Security
+            </div>
+            <div class="tech">
+                <div class="emoji">📦</div>
+                <strong>Compression</strong><br>
+                Performance
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem; padding: 2rem; background: rgba(255, 215, 0, 0.2); border-radius: 15px; border: 2px solid #FFD700;">
+            <h3 style="color: #FFD700; margin-bottom: 1rem;">🎯 Why This Architecture?</h3>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="margin: 0.5rem 0;">✅ <strong>Scalable:</strong> Signaling server handles coordination, P2P handles media</li>
+                <li style="margin: 0.5rem 0;">✅ <strong>Efficient:</strong> Media streams directly between users, no server bandwidth used</li>
+                <li style="margin: 0.5rem 0;">✅ <strong>Real-time:</strong> Socket.io provides instant bi-directional communication</li>
+                <li style="margin: 0.5rem 0;">✅ <strong>Secure:</strong> HTTPS required, encrypted P2P connections</li>
+                <li style="margin: 0.5rem 0;">✅ <strong>Flexible:</strong> Easy to add features like screen sharing, recording, etc.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

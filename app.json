@@ -1,0 +1,21 @@
+{
+  "name": "ConnectLive Video Chat",
+  "description": "Real-time video chat application with random matching and chat rooms",
+  "repository": "https://github.com/YOUR_USERNAME/video-chat-app",
+  "logo": "https://node-js-sample.herokuapp.com/node.svg",
+  "keywords": ["node", "express", "webrtc", "socket.io", "video-chat", "real-time"],
+  "image": "heroku/nodejs",
+  "env": {
+    "NODE_ENV": {
+      "description": "Node environment",
+      "value": "production"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "eco"
+    }
+  },
+  "addons": []
+}
